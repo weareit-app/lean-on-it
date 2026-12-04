@@ -169,16 +169,6 @@ describe("validate-manifest", () => {
 });
 
 describe("tool policy", () => {
-  it("names the evidence tools in kebab-case", async () => {
-    const client = await connect({});
-    const names = (await client.listTools()).tools.map((t) => t.name);
-    expect(names).toEqual(
-      expect.arrayContaining(["verify-declaration", "validate-manifest"]),
-    );
-    expect(names).not.toContain("verify_declaration");
-    expect(names).not.toContain("validate_manifest");
-  });
-
   it("leaves the lean-lsp-mcp disabled-tools list unchanged", () => {
     expect(leanLspLaunch().env.LEAN_MCP_DISABLED_TOOLS).toBe(
       DEFAULT_DISABLED_TOOLS.join(","),

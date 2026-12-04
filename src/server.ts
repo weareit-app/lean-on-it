@@ -44,7 +44,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
     }),
   );
   server.registerTool(
-    "lean_tooling",
+    "lean-tooling",
     {
       title: "Lean tooling",
       description:
