@@ -26,6 +26,8 @@ describe("createServer", () => {
     expect(tools.map((tool) => tool.name).sort()).toEqual([
       "health",
       "lean-tooling",
+      "validate-manifest",
+      "verify-declaration",
     ]);
     for (const tool of tools) {
       expect(tool.name).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
